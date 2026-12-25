@@ -8,7 +8,7 @@
 
 Give **Claude Code, Codex, Copilot, Cursor or any AI agent** fast yes/no, choice and score decisions with Google's **Gemini Decision 2** (`gemini-decision-2`). One project: MCP server, Claude Code plugin, Gemini CLI extension, REST API, command line and JavaScript library.
 
-**Nirnay** (निर्णय) means "decision". It is made by [NandiVex Technologies](https://nandivex.in).
+**Nirnay** (निर्णय) means "decision". It is made by [NandiVex Technologies](https://nandivex.com). See the [Nirnay page](https://nandivex.com/products/nirnay) and the [setup guide](https://nandivex.com/nirnay/guide).
 
 ## What it does
 
