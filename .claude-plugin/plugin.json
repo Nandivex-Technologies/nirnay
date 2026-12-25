@@ -1,0 +1,32 @@
+{
+  "name": "gemini-decisions",
+  "version": "0.1.0",
+  "description": "Ask Gemini Decision 2 yes/no, choice and score questions about text, screenshots, audio, video and PDFs, paced to the rate limits.",
+  "author": {
+    "name": "NandiVex Technologies",
+    "url": "https://nandivex.in"
+  },
+  "repository": "https://github.com/Nandivex-Technologies/gemini-decisions",
+  "keywords": ["gemini", "decisions", "classification", "mcp"],
+  "network": {
+    "hosts": ["generativelanguage.googleapis.com"]
+  },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Gemini API key",
+      "description": "From aistudio.google.com/apikey. Leave empty to use the GEMINI_API_KEY environment variable.",
+      "sensitive": true,
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "gemini-decisions": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
+      "env": {
+        "GEMINI_DECISIONS_API_KEY": "${user_config.api_key}"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "nandivex",
+  "description": "Plugins from NandiVex Technologies",
+  "owner": {
+    "name": "NandiVex Technologies"
+  },
+  "plugins": [
+    {
+      "name": "gemini-decisions",
+      "source": "./",
+      "description": "Fast yes/no, choice and score decisions with Gemini Decision 2"
+    }
+  ]
+}
