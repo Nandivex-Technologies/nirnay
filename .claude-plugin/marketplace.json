@@ -6,9 +6,9 @@
   },
   "plugins": [
     {
-      "name": "gemini-decisions",
+      "name": "nirnay",
       "source": "./",
-      "description": "Fast yes/no, choice and score decisions with Gemini Decision 2"
+      "description": "Nirnay: fast yes/no, choice and score decisions (powered by Google Gemini Decision 2)"
     }
   ]
 }

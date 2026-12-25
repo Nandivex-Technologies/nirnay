@@ -19,10 +19,10 @@ const reply = (status, body, headers = {}) => new Response(JSON.stringify(body),
 const noWait = async () => {};
 
 test("config ignores an unfilled plugin placeholder", () => {
-  const found = readConfig({ GEMINI_DECISIONS_API_KEY: "${user_config.api_key}", GEMINI_API_KEY: "env-key" });
+  const found = readConfig({ NIRNAY_API_KEY: "${user_config.api_key}", GEMINI_API_KEY: "env-key" });
   assert.equal(found.apiKey, "env-key");
   assert.equal(found.rpm, 200);
-  assert.equal(readConfig({ GEMINI_DECISIONS_RPM: "4500" }).rpm, 4500);
+  assert.equal(readConfig({ NIRNAY_RPM: "4500" }).rpm, 4500);
 });
 
 test("bad questions are rejected before any request", () => {
@@ -130,7 +130,7 @@ test("a batch stops early on a bad API key", async () => {
 
 test("MCP server handshake, tool list and a clear error without a key", async () => {
   const server = spawn(process.execPath, [fileURLToPath(new URL("../server/index.mjs", import.meta.url))], {
-    env: { ...process.env, GEMINI_API_KEY: "", GEMINI_DECISIONS_API_KEY: "" },
+    env: { ...process.env, GEMINI_API_KEY: "", NIRNAY_API_KEY: "" },
   });
   const lines = createInterface({ input: server.stdout })[Symbol.asyncIterator]();
   const ask = async (message) => {

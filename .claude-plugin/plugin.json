@@ -1,12 +1,13 @@
 {
-  "name": "gemini-decisions",
+  "name": "nirnay",
+  "displayName": "NandiVex Nirnay",
   "version": "0.1.0",
-  "description": "Ask Gemini Decision 2 yes/no, choice and score questions about text, screenshots, audio, video and PDFs, paced to the rate limits.",
+  "description": "Nirnay by NandiVex: yes/no, choice and score decisions about text, screenshots, audio, video and PDFs. Powered by Google Gemini Decision 2.",
   "author": {
     "name": "NandiVex Technologies",
     "url": "https://nandivex.in"
   },
-  "repository": "https://github.com/Nandivex-Technologies/gemini-decisions",
+  "repository": "https://github.com/Nandivex-Technologies/nirnay",
   "keywords": ["gemini", "decisions", "classification", "mcp"],
   "network": {
     "hosts": ["generativelanguage.googleapis.com"]
@@ -21,11 +22,11 @@
     }
   },
   "mcpServers": {
-    "gemini-decisions": {
+    "nirnay": {
       "command": "node",
       "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
       "env": {
-        "GEMINI_DECISIONS_API_KEY": "${user_config.api_key}"
+        "NIRNAY_API_KEY": "${user_config.api_key}"
       }
     }
   }

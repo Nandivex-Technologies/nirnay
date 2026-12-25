@@ -39,7 +39,7 @@ const TOOLS = [
   {
     name: "decide",
     description:
-      "Ask Gemini Decision 2 typed questions about one input (text, screenshot, audio, video, PDF). Returns probabilities and confidence, never written text.",
+      "Ask Nirnay (Google Gemini Decision 2) typed questions about one input (text, screenshot, audio, video, PDF). Returns probabilities and confidence, never written text.",
     inputSchema: {
       type: "object",
       properties: { input: inputSchema, files: filesSchema, questions: questionsSchema },
@@ -120,7 +120,7 @@ function handle({ id, method, params }) {
       result: {
         protocolVersion: PROTOCOLS.includes(wanted) ? wanted : PROTOCOLS[0],
         capabilities: { tools: {} },
-        serverInfo: { name: "gemini-decisions", version: VERSION },
+        serverInfo: { name: "nirnay", version: VERSION },
       },
     });
   } else if (method === "ping") {

@@ -1,11 +1,11 @@
 ---
 name: decide
-description: Use Gemini Decision 2 for many small judgments - classify, filter, route, tag or score a list of items, ask yes/no questions about text, or check a screenshot, audio, video or PDF. Not for writing text, code or explanations.
+description: Use Nirnay (Gemini Decision 2) for many small judgments - classify, filter, route, tag or score a list of items, ask yes/no questions about text, or check a screenshot, audio, video or PDF. Not for writing text, code or explanations.
 ---
 
-# Gemini Decision 2
+# Nirnay
 
-The `decide` and `decide_batch` tools ask a small, fast model typed questions. It answers with probabilities and a confidence, never with written text.
+Nirnay is NandiVex's plugin for Google's Gemini Decision 2. The `decide` and `decide_batch` tools ask a small, fast model typed questions. It answers with probabilities and a confidence, never with written text.
 
 ## When to use it
 

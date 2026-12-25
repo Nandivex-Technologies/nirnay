@@ -47,11 +47,11 @@ export function readConfig(env = process.env) {
     return Number.isInteger(number) && number > 0 ? number : fallback;
   };
   return {
-    apiKey: clean(env.GEMINI_DECISIONS_API_KEY) || clean(env.GEMINI_API_KEY),
-    model: clean(env.GEMINI_DECISIONS_MODEL) || DEFAULTS.model,
-    rpm: positive(env.GEMINI_DECISIONS_RPM, DEFAULTS.rpm),
-    tpm: positive(env.GEMINI_DECISIONS_TPM, DEFAULTS.tpm),
-    rpd: positive(env.GEMINI_DECISIONS_RPD, DEFAULTS.rpd),
+    apiKey: clean(env.NIRNAY_API_KEY) || clean(env.GEMINI_API_KEY),
+    model: clean(env.NIRNAY_MODEL) || DEFAULTS.model,
+    rpm: positive(env.NIRNAY_RPM, DEFAULTS.rpm),
+    tpm: positive(env.NIRNAY_TPM, DEFAULTS.tpm),
+    rpd: positive(env.NIRNAY_RPD, DEFAULTS.rpd),
   };
 }
 

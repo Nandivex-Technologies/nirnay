@@ -1,6 +1,6 @@
-# Gemini Decisions plugin
+# NandiVex Nirnay
 
-A Claude Code plugin by [NandiVex Technologies](https://nandivex.in) for **Gemini Decision 2**, Google's model that answers typed questions about an input with probabilities instead of text. Use it to classify, filter, route or score many items, or to check a screenshot, without spending your main model on each one.
+**Nirnay** (निर्णय, "decision") is a Claude Code plugin by [NandiVex Technologies](https://nandivex.in). It is powered by Google's **Gemini Decision 2**, a model that answers typed questions about an input with probabilities instead of text. Use it to classify, filter, route or score many items, or to check a screenshot, without spending your main model on each one.
 
 It gives Claude two tools and one skill:
 
@@ -8,7 +8,7 @@ It gives Claude two tools and one skill:
 |---|---|
 | `decide` | Yes/no, choice and score questions about one text, image, audio, video or PDF |
 | `decide_batch` | The same questions over up to 200 items, paced to the rate limits |
-| `/gemini-decisions:decide` | Tells Claude when to use the model and how to write good questions |
+| `/nirnay:decide` | Tells Claude when to use the model and how to write good questions |
 
 ## Setup
 
@@ -23,34 +23,34 @@ Set the key as an environment variable, then restart Claude:
 Install, inside Claude Code:
 
 ```
-/plugin marketplace add Nandivex-Technologies/gemini-decisions
-/plugin install gemini-decisions@nandivex
+/plugin marketplace add Nandivex-Technologies/nirnay
+/plugin install nirnay@nandivex
 ```
 
 Or from a terminal:
 
 ```powershell
-claude plugin marketplace add Nandivex-Technologies/gemini-decisions
+claude plugin marketplace add Nandivex-Technologies/nirnay
 ```
 
 ```powershell
-claude plugin install gemini-decisions@nandivex
+claude plugin install nirnay@nandivex
 ```
 
-Instead of the environment variable you can set the plugin's **Gemini API key** option (`/plugin configure gemini-decisions@nandivex`), which is kept in Claude Code's credential store.
+Instead of the environment variable you can set the plugin's **Gemini API key** option (`/plugin configure nirnay@nandivex`), which is kept in Claude Code's credential store.
 
 ## Try it
 
-> Use gemini decisions to tag each of these 50 reviews as bug, feature request or praise.
+> Use Nirnay to tag each of these 50 reviews as bug, feature request or praise.
 
 ## Limits
 
 | Setting | Default (free tier) | Environment variable |
 |---|---|---|
-| Requests per minute | 200 | `GEMINI_DECISIONS_RPM` |
-| Input tokens per minute | 50,000 | `GEMINI_DECISIONS_TPM` |
-| Requests per day | 10,000 | `GEMINI_DECISIONS_RPD` |
-| Model | `gemini-decision-2` | `GEMINI_DECISIONS_MODEL` |
+| Requests per minute | 200 | `NIRNAY_RPM` |
+| Input tokens per minute | 50,000 | `NIRNAY_TPM` |
+| Requests per day | 10,000 | `NIRNAY_RPD` |
+| Model | `gemini-decision-2` | `NIRNAY_MODEL` |
 
 - **200 requests a minute is a ceiling, not a promise.** At 50,000 tokens a minute it only holds up to about 250 tokens per request. A screenshot is about 1,100 tokens, so about 45 screenshots a minute.
 - Google's limits are per project, not per key. This server paces only its own requests; if another app or a second Claude session shares the project, the extra `429` errors are retried.
@@ -70,14 +70,16 @@ The server is plain MCP over stdio with no dependencies:
 ```json
 {
   "mcpServers": {
-    "gemini-decisions": {
+    "nirnay": {
       "command": "node",
-      "args": ["/path/to/gemini-decisions/server/index.mjs"],
+      "args": ["/path/to/nirnay/server/index.mjs"],
       "env": { "GEMINI_API_KEY": "your-key" }
     }
   }
 }
 ```
+
+Gemini is a trademark of Google LLC. Nirnay is not made or endorsed by Google.
 
 ## Development
 
