@@ -137,7 +137,7 @@ test("HTTP protection: token, origin, host and content type", async () => {
 });
 
 test("CLI: version, tool definitions, stdin request and network guard", async () => {
-  const bin = fileURLToPath(new URL("../bin/nirnay.mjs", import.meta.url));
+  const bin = fileURLToPath(new URL("../cli/nirnay.mjs", import.meta.url));
   const env = { ...process.env, GEMINI_API_KEY: "", NIRNAY_API_KEY: "", NIRNAY_TOKEN: "" };
   const run = (args, input) => spawnSync(process.execPath, [bin, ...args], { env, input, encoding: "utf8" });
 

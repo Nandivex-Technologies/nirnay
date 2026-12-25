@@ -1,11 +1,62 @@
-# NandiVex Nirnay
+# NandiVex Nirnay: Gemini Decisions API MCP server for AI agents
 
-**Nirnay** (निर्णय, "decision") by [NandiVex Technologies](https://nandivex.in) gives any AI agent fast decisions. It is powered by Google's **Gemini Decision 2**, a model that answers typed questions about an input with probabilities instead of text. Use it to classify, filter, route or score many items, or to check a screenshot, without spending your main model on each one.
+[![tests](https://github.com/Nandivex-Technologies/nirnay/actions/workflows/test.yml/badge.svg)](https://github.com/Nandivex-Technologies/nirnay/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Node 20.3+](https://img.shields.io/badge/node-%3E%3D20.3-brightgreen)
+![No dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+
+Give **Claude Code, Codex, Copilot, Cursor or any AI agent** fast yes/no, choice and score decisions with Google's **Gemini Decision 2** (`gemini-decision-2`). One project: MCP server, Claude Code plugin, Gemini CLI extension, REST API, command line and JavaScript library.
+
+**Nirnay** (निर्णय) means "decision". It is made by [NandiVex Technologies](https://nandivex.in).
+
+## What it does
+
+You ask typed questions about an input. You get probabilities back, not text, so there is nothing to parse.
+
+```json
+{
+  "input": "App crashes when I open settings on Android 14",
+  "questions": {
+    "kind": {
+      "type": "choice",
+      "instructions": "What is this report?",
+      "criteria": { "bug": "Broken", "feature": "Request", "question": "How-to" }
+    },
+    "crash": { "type": "noul", "instructions": "Does it describe a crash?" }
+  }
+}
+```
+
+A real answer, shortened:
+
+```json
+{
+  "answers": {
+    "kind": { "type": "choice", "choice": "bug", "confidence": 0.97 },
+    "crash": { "type": "noul", "noul": 0.99, "confidence": 0.99 }
+  }
+}
+```
 
 | Tool | What it does |
 |---|---|
 | `decide` | Yes/no, choice and score questions about one text, image, audio, video or PDF |
 | `decide_batch` | The same questions over up to 200 items, paced to the rate limits |
+
+## Use cases
+
+- **Triage:** tag issues, support tickets, reviews or log lines.
+- **Guardrails:** check a request or a reply before an agent acts on it.
+- **Routing:** pick which tool, model or queue should handle something.
+- **Screenshot checks:** "did an error dialog appear?" in UI testing.
+- **Filtering and scoring:** rank search results or grade answers in bulk.
+
+## Why use it instead of calling the API yourself
+
+- Paces requests to the free tier: 200 a minute, 50,000 tokens a minute, 10,000 a day.
+- Retries `429` and server errors, and checks questions before spending a request.
+- Sends screenshots, audio, video and PDFs from a path or as base64.
+- No dependencies.
 
 ## Connect your agent
 
@@ -65,6 +116,20 @@ Claude Code:
 - Only image, audio, video and PDF files can be attached, up to 20 MB per request.
 - Answers are probabilities and can be wrong. Do not let one alone trigger deleting, sending or paying.
 - The API is in `v1beta` and may change.
+
+## FAQ
+
+**Is the Gemini Decisions API free?** Google offers a free tier with the limits above; paid tiers are higher. Check [Google's rate limits page](https://aistudio.google.com/docs/rate-limits) for current numbers. Nirnay itself is free and MIT licensed.
+
+**Can it write text or code?** No. The model only returns probabilities. Use it for judgments and your main model for writing.
+
+**Does it work without Claude?** Yes. Any MCP client can use it, and there is a REST API, a command line and a library.
+
+**Is my data private?** No. Inputs go to Google, and on the free tier Google may use them to improve its products.
+
+## License
+
+[MIT](LICENSE) © 2026 NandiVex Technologies. Bug reports and pull requests are welcome in [Issues](https://github.com/Nandivex-Technologies/nirnay/issues).
 
 Gemini is a trademark of Google LLC. Nirnay is not made or endorsed by Google.
 

@@ -1,7 +1,6 @@
 {
   "name": "nirnay",
   "version": "0.2.0",
-  "private": true,
   "type": "module",
   "engines": {
     "node": ">=20.3"
@@ -9,21 +8,47 @@
   "scripts": {
     "test": "node --test"
   },
-  "description": "NandiVex Nirnay: yes/no, choice and score decisions for any AI agent (MCP, HTTP, CLI, library). Powered by Google Gemini Decision 2.",
+  "description": "Gemini Decisions API (gemini-decision-2) MCP server for AI agents: fast yes/no, choice and score decisions.",
   "bin": {
-    "nirnay": "bin/nirnay.mjs"
+    "nirnay": "cli/nirnay.mjs"
   },
   "exports": "./server/lib.mjs",
   "files": [
-    "bin",
+    "cli",
     "server",
     "skills",
     "docs",
     "examples",
-    "gemini-extension.json"
+    "gemini-extension.json",
+    "server.json",
+    ".claude-plugin"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Nandivex-Technologies/nirnay.git"
+  },
+  "keywords": [
+    "gemini",
+    "gemini-api",
+    "decisions-api",
+    "gemini-decision-2",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude-code",
+    "claude-code-plugin",
+    "gemini-cli-extension",
+    "ai-agents",
+    "agent-tools",
+    "classification",
+    "llm-tools"
+  ],
+  "license": "MIT",
+  "author": "NandiVex Technologies (https://nandivex.in)",
+  "homepage": "https://github.com/Nandivex-Technologies/nirnay#readme",
+  "bugs": "https://github.com/Nandivex-Technologies/nirnay/issues",
+  "mcpName": "io.github.Nandivex-Technologies/nirnay",
+  "publishConfig": {
+    "access": "public"
   }
 }

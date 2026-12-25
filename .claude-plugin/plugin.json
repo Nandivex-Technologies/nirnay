@@ -2,15 +2,30 @@
   "name": "nirnay",
   "displayName": "NandiVex Nirnay",
   "version": "0.2.0",
-  "description": "Nirnay by NandiVex: yes/no, choice and score decisions about text, screenshots, audio, video and PDFs. Powered by Google Gemini Decision 2.",
+  "description": "Gemini Decisions API for agents: fast yes/no, choice and score decisions on text, screenshots, audio, video and PDFs. By NandiVex.",
   "author": {
     "name": "NandiVex Technologies",
     "url": "https://nandivex.in"
   },
   "repository": "https://github.com/Nandivex-Technologies/nirnay",
-  "keywords": ["gemini", "decisions", "classification", "mcp"],
+  "keywords": [
+    "gemini",
+    "gemini-api",
+    "decisions-api",
+    "gemini-decision-2",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude-code",
+    "claude-code-plugin",
+    "gemini-cli-extension",
+    "ai-agents",
+    "agent-tools"
+  ],
   "network": {
-    "hosts": ["generativelanguage.googleapis.com"]
+    "hosts": [
+      "generativelanguage.googleapis.com"
+    ]
   },
   "userConfig": {
     "api_key": {
@@ -24,10 +39,14 @@
   "mcpServers": {
     "nirnay": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
+      ],
       "env": {
         "NIRNAY_API_KEY": "${user_config.api_key}"
       }
     }
-  }
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Nandivex-Technologies/nirnay#readme"
 }
