@@ -7,6 +7,8 @@ description: Use Nirnay (Gemini Decision 2) for many small judgments - classify,
 
 Nirnay is NandiVex's plugin for Google's Gemini Decision 2. The `decide` and `decide_batch` tools ask a small, fast model typed questions. It answers with probabilities and a confidence, never with written text.
 
+If those tools are not available but a shell is, write the request to a JSON file and run `nirnay decide request.json` (or `nirnay batch request.json`).
+
 ## When to use it
 
 - The same judgment over many items: triage issues, tag log lines, filter search results, score replies. Use `decide_batch`.

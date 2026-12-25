@@ -29,11 +29,15 @@ const FILE_TYPES = {
   ".pdf": ["document", "application/pdf", 3000],
 };
 
+const MIME_TYPES = new Map(Object.values(FILE_TYPES).map(([type, mimeType, cost]) => [mimeType, [type, cost]]));
+
 export class DecisionError extends Error {
-  constructor(message, { status, fatal = false } = {}) {
+  constructor(message, { status, httpStatus = 400, fatal = false } = {}) {
     super(message);
     this.name = "DecisionError";
+    // `status` is what Google replied; `httpStatus` is what our own HTTP API should reply.
     this.status = status;
+    this.httpStatus = httpStatus;
     // A fatal error would fail every other request too, so a batch stops on it.
     this.fatal = fatal;
   }
@@ -93,20 +97,31 @@ export function validateQuestions(questions) {
   }
 }
 
-/** Turns text and local file paths into the API's `input`, plus an estimate of its token cost. */
-export async function buildInput(text, files = []) {
+/**
+ * Turns text, local file paths and base64 attachments into the API's `input`,
+ * plus an estimate of its token cost.
+ */
+export async function buildInput(text, files = [], attachments = []) {
   if (!Array.isArray(files)) throw new DecisionError("`files` must be a list of paths.");
+  if (!Array.isArray(attachments)) throw new DecisionError("`attachments` must be a list of {mime_type, data}.");
   if (text !== undefined && typeof text !== "string") {
     throw new DecisionError("`input` must be a string. Send structured data as a JSON string.");
   }
-  if (!isText(text) && files.length === 0) throw new DecisionError("Give `input` text, `files`, or both.");
+  const media = files.length + attachments.length;
+  if (!isText(text) && media === 0) throw new DecisionError("Give `input` text, `files`, or `attachments`.");
 
-  const textTokens = isText(text) ? Math.ceil(text.length / 4) : 0;
-  if (files.length === 0) return { input: text, tokens: textTokens };
+  let tokens = isText(text) ? Math.ceil(text.length / 4) : 0;
+  if (media === 0) return { input: text, tokens };
 
   const blocks = isText(text) ? [{ type: "text", text }] : [];
-  let tokens = textTokens;
   let bytes = 0;
+  const add = (size, [type, cost], mimeType, data) => {
+    bytes += size;
+    if (bytes > MAX_FILE_BYTES) throw new DecisionError("Files are larger than 20 MB together.");
+    blocks.push({ type, mime_type: mimeType, data: data() });
+    tokens += cost;
+  };
+
   for (const path of files) {
     if (typeof path !== "string" || !isAbsolute(path)) throw new DecisionError(`File path must be absolute: ${path}`);
     const known = FILE_TYPES[extname(path).toLowerCase()];
@@ -115,11 +130,18 @@ export async function buildInput(text, files = []) {
     }
     const info = await stat(path).catch(() => null);
     if (!info?.isFile()) throw new DecisionError(`File not found: ${path}`);
-    bytes += info.size;
-    if (bytes > MAX_FILE_BYTES) throw new DecisionError("Files are larger than 20 MB together.");
     const [type, mimeType, cost] = known;
-    blocks.push({ type, mime_type: mimeType, data: (await readFile(path)).toString("base64") });
-    tokens += cost;
+    const content = info.size <= MAX_FILE_BYTES ? await readFile(path) : null;
+    add(info.size, [type, cost], mimeType, () => content.toString("base64"));
+  }
+
+  for (const attachment of attachments) {
+    const known = MIME_TYPES.get(attachment?.mime_type);
+    if (!known) {
+      throw new DecisionError(`Attachment mime_type must be one of: ${[...MIME_TYPES.keys()].join(", ")}`);
+    }
+    if (!isText(attachment.data)) throw new DecisionError("Attachment `data` must be a base64 string.");
+    add(Math.floor((attachment.data.length * 3) / 4), known, attachment.mime_type, () => attachment.data);
   }
   return { input: blocks, tokens };
 }
@@ -167,6 +189,7 @@ export class RateLimiter {
       }
       if (this.dayCount >= this.rpd) {
         throw new DecisionError(`Daily limit of ${this.rpd} requests reached. It resets at midnight Pacific time.`, {
+          httpStatus: 429,
           fatal: true,
         });
       }
@@ -197,7 +220,7 @@ export function createClient({ config = readConfig(), fetch = globalThis.fetch, 
     if (!config.apiKey) {
       throw new DecisionError(
         "No Gemini API key. Set the GEMINI_API_KEY environment variable (or the plugin's API key option) and restart.",
-        { fatal: true },
+        { httpStatus: 500, fatal: true },
       );
     }
     const payload = JSON.stringify(body);
@@ -218,7 +241,7 @@ export function createClient({ config = readConfig(), fetch = globalThis.fetch, 
         data = await response.json().catch(() => null);
       } catch (error) {
         signal?.throwIfAborted();
-        if (last) throw new DecisionError(`Could not reach the Decisions API: ${error.message}`);
+        if (last) throw new DecisionError(`Could not reach the Decisions API: ${error.message}`, { httpStatus: 502 });
         await wait(retryDelay(null, attempt), signal);
         continue;
       }
@@ -234,19 +257,20 @@ export function createClient({ config = readConfig(), fetch = globalThis.fetch, 
       const message = data?.error?.message ?? "no answers in the response";
       throw new DecisionError(`Decisions API returned HTTP ${response.status}: ${message}`, {
         status: response.status,
+        httpStatus: [400, 429].includes(response.status) ? response.status : 502,
         fatal: [401, 403, 404].includes(response.status) || /api key/i.test(message),
       });
     }
   }
 
-  async function decide({ input, files, questions }, signal) {
+  async function decide({ input, files, attachments, questions } = {}, signal) {
     validateQuestions(questions);
-    const built = await buildInput(input, files);
+    const built = await buildInput(input, files, attachments);
     const estimate = built.tokens + Math.ceil(JSON.stringify(questions).length / 4);
     return send({ model: config.model, input: built.input, questions }, estimate, signal);
   }
 
-  async function decideBatch({ items, questions }, signal, onProgress) {
+  async function decideBatch({ items, questions } = {}, signal, onProgress) {
     validateQuestions(questions);
     if (!Array.isArray(items) || items.length < 1 || items.length > MAX_BATCH_ITEMS) {
       throw new DecisionError(`\`items\` must be a list of 1 to ${MAX_BATCH_ITEMS}. Split larger jobs.`);
@@ -268,7 +292,7 @@ export function createClient({ config = readConfig(), fetch = globalThis.fetch, 
           continue;
         }
         try {
-          const data = await decide({ input: item.input, files: item.files, questions }, signal);
+          const data = await decide({ input: item.input, files: item.files, attachments: item.attachments, questions }, signal);
           tokens += data.usage?.total_input_tokens ?? 0;
           results[index] = { id, answers: compactAnswers(data.answers) };
         } catch (error) {
@@ -285,7 +309,7 @@ export function createClient({ config = readConfig(), fetch = globalThis.fetch, 
     return { results, summary: { total: items.length, ok: items.length - failed, failed, input_tokens: tokens } };
   }
 
-  return { decide, decideBatch };
+  return { decide, decideBatch, config };
 }
 
 /** One value and confidence per question, so large batches stay readable. */

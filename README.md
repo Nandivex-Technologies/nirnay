@@ -1,43 +1,46 @@
 # NandiVex Nirnay
 
-**Nirnay** (निर्णय, "decision") is a Claude Code plugin by [NandiVex Technologies](https://nandivex.in). It is powered by Google's **Gemini Decision 2**, a model that answers typed questions about an input with probabilities instead of text. Use it to classify, filter, route or score many items, or to check a screenshot, without spending your main model on each one.
+**Nirnay** (निर्णय, "decision") by [NandiVex Technologies](https://nandivex.in) gives any AI agent fast decisions. It is powered by Google's **Gemini Decision 2**, a model that answers typed questions about an input with probabilities instead of text. Use it to classify, filter, route or score many items, or to check a screenshot, without spending your main model on each one.
 
-It gives Claude two tools and one skill:
-
-| | What it does |
+| Tool | What it does |
 |---|---|
 | `decide` | Yes/no, choice and score questions about one text, image, audio, video or PDF |
 | `decide_batch` | The same questions over up to 200 items, paced to the rate limits |
-| `/nirnay:decide` | Tells Claude when to use the model and how to write good questions |
 
-## Setup
+## Connect your agent
 
-You need Node 20.3 or later and a Gemini API key from [AI Studio](https://aistudio.google.com/apikey).
+| Your agent | Use |
+|---|---|
+| Claude Code | Plugin |
+| Claude Desktop, Codex, Copilot, Cursor and other MCP clients | MCP over stdio |
+| Gemini CLI | Extension |
+| Remote or multi-agent setups | MCP over HTTP |
+| n8n, Dify, Python, any language | REST API with OpenAPI |
+| Your own agent | JavaScript library or function-calling definitions |
+| Shell-only agents | `nirnay` command |
 
-Set the key as an environment variable, then restart Claude:
+**Setup for each one: [docs/integrations.md](docs/integrations.md).**
+
+## Quick start
+
+You need Node 20.3 or later, Git and a Gemini API key from [AI Studio](https://aistudio.google.com/apikey). Set the key, then restart your agent:
 
 ```powershell
 [Environment]::SetEnvironmentVariable('GEMINI_API_KEY', 'your-key', 'User')
 ```
 
-Install, inside Claude Code:
+Any MCP client:
+
+```json
+{ "mcpServers": { "nirnay": { "command": "npx", "args": ["-y", "github:Nandivex-Technologies/nirnay"] } } }
+```
+
+Claude Code:
 
 ```
 /plugin marketplace add Nandivex-Technologies/nirnay
 /plugin install nirnay@nandivex
 ```
-
-Or from a terminal:
-
-```powershell
-claude plugin marketplace add Nandivex-Technologies/nirnay
-```
-
-```powershell
-claude plugin install nirnay@nandivex
-```
-
-Instead of the environment variable you can set the plugin's **Gemini API key** option (`/plugin configure nirnay@nandivex`), which is kept in Claude Code's credential store.
 
 ## Try it
 
@@ -62,22 +65,6 @@ Instead of the environment variable you can set the plugin's **Gemini API key** 
 - Only image, audio, video and PDF files can be attached, up to 20 MB per request.
 - Answers are probabilities and can be wrong. Do not let one alone trigger deleting, sending or paying.
 - The API is in `v1beta` and may change.
-
-## Other MCP clients
-
-The server is plain MCP over stdio with no dependencies:
-
-```json
-{
-  "mcpServers": {
-    "nirnay": {
-      "command": "node",
-      "args": ["/path/to/nirnay/server/index.mjs"],
-      "env": { "GEMINI_API_KEY": "your-key" }
-    }
-  }
-}
-```
 
 Gemini is a trademark of Google LLC. Nirnay is not made or endorsed by Google.
 

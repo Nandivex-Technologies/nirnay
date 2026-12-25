@@ -1,6 +1,6 @@
 {
   "name": "nirnay",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,5 +8,22 @@
   },
   "scripts": {
     "test": "node --test"
+  },
+  "description": "NandiVex Nirnay: yes/no, choice and score decisions for any AI agent (MCP, HTTP, CLI, library). Powered by Google Gemini Decision 2.",
+  "bin": {
+    "nirnay": "bin/nirnay.mjs"
+  },
+  "exports": "./server/lib.mjs",
+  "files": [
+    "bin",
+    "server",
+    "skills",
+    "docs",
+    "examples",
+    "gemini-extension.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nandivex-Technologies/nirnay.git"
   }
 }

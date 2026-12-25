@@ -1,7 +1,7 @@
 {
   "name": "nirnay",
   "displayName": "NandiVex Nirnay",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Nirnay by NandiVex: yes/no, choice and score decisions about text, screenshots, audio, video and PDFs. Powered by Google Gemini Decision 2.",
   "author": {
     "name": "NandiVex Technologies",
