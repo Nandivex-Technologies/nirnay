@@ -1,5 +1,6 @@
 # NandiVex Nirnay: Gemini Decisions API MCP server for AI agents
 
+[![npm](https://img.shields.io/npm/v/nirnay.svg)](https://www.npmjs.com/package/nirnay)
 [![tests](https://github.com/Nandivex-Technologies/nirnay/actions/workflows/test.yml/badge.svg)](https://github.com/Nandivex-Technologies/nirnay/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node 20.3+](https://img.shields.io/badge/node-%3E%3D20.3-brightgreen)
@@ -74,7 +75,7 @@ A real answer, shortened:
 
 ## Quick start
 
-You need Node 20.3 or later, Git and a Gemini API key from [AI Studio](https://aistudio.google.com/apikey). Set the key, then restart your agent:
+You need Node 20.3 or later and a Gemini API key from [AI Studio](https://aistudio.google.com/apikey). Set the key, then restart your agent:
 
 ```powershell
 [Environment]::SetEnvironmentVariable('GEMINI_API_KEY', 'your-key', 'User')
@@ -83,7 +84,7 @@ You need Node 20.3 or later, Git and a Gemini API key from [AI Studio](https://a
 Any MCP client:
 
 ```json
-{ "mcpServers": { "nirnay": { "command": "npx", "args": ["-y", "github:Nandivex-Technologies/nirnay"] } } }
+{ "mcpServers": { "nirnay": { "command": "npx", "args": ["-y", "nirnay"] } } }
 ```
 
 Claude Code:

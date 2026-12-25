@@ -1,6 +1,6 @@
 # Connecting Nirnay to an agent
 
-Every route needs Node 20.3 or later and `GEMINI_API_KEY`. The `npx` routes also need Git.
+Every route needs Node 20.3 or later and `GEMINI_API_KEY`. The package is [`nirnay` on npm](https://www.npmjs.com/package/nirnay).
 
 Pick the first one your agent supports:
 
@@ -17,7 +17,7 @@ Pick the first one your agent supports:
 The server command is:
 
 ```
-npx -y github:Nandivex-Technologies/nirnay
+npx -y nirnay
 ```
 
 The standard config, which most MCP clients accept:
@@ -27,7 +27,7 @@ The standard config, which most MCP clients accept:
   "mcpServers": {
     "nirnay": {
       "command": "npx",
-      "args": ["-y", "github:Nandivex-Technologies/nirnay"],
+      "args": ["-y", "nirnay"],
       "env": { "GEMINI_API_KEY": "your-key" }
     }
   }
@@ -59,7 +59,7 @@ Add the standard config to `claude_desktop_config.json`, then quit Claude Deskto
 ### OpenAI Codex (checked)
 
 ```powershell
-codex mcp add nirnay -- npx -y github:Nandivex-Technologies/nirnay
+codex mcp add nirnay -- npx -y nirnay
 ```
 
 Or in `~/.codex/config.toml`:
@@ -67,7 +67,7 @@ Or in `~/.codex/config.toml`:
 ```toml
 [mcp_servers.nirnay]
 command = "npx"
-args = ["-y", "github:Nandivex-Technologies/nirnay"]
+args = ["-y", "nirnay"]
 env_vars = ["GEMINI_API_KEY"]
 ```
 
@@ -91,7 +91,7 @@ In `.mcp.json` at the project root, or `~/.copilot/mcp-config.json`:
     "nirnay": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "github:Nandivex-Technologies/nirnay"],
+      "args": ["-y", "nirnay"],
       "env": { "GEMINI_API_KEY": "${GEMINI_API_KEY}" },
       "tools": ["*"]
     }
@@ -108,7 +108,7 @@ Use the standard config in the client's MCP settings. These were not checked aga
 One running server can serve several agents, and they then share one rate limiter.
 
 ```powershell
-npx -y github:Nandivex-Technologies/nirnay serve --port 8787
+npx -y nirnay serve --port 8787
 ```
 
 | URL | Use |
@@ -146,12 +146,12 @@ Tools that import OpenAPI (n8n, Dify and similar) can use `/openapi.json`. A clo
 Get the tool definitions for your model API:
 
 ```powershell
-npx -y github:Nandivex-Technologies/nirnay tools --format openai
+npx -y nirnay tools --format openai
 ```
 
 Formats: `openai` (Chat Completions, and most compatible APIs), `openai-responses`, `anthropic`, `gemini`.
 
-In JavaScript (`npm install github:Nandivex-Technologies/nirnay`):
+In JavaScript (`npm install nirnay`):
 
 ```js
 import { createClient, runTool, toolDefinitions } from "nirnay";
@@ -168,7 +168,7 @@ Keep `allowFiles: false` unless the model is allowed to read local files. LangCh
 ## Command line
 
 ```powershell
-npm install -g github:Nandivex-Technologies/nirnay
+npm install -g nirnay
 ```
 
 ```powershell
