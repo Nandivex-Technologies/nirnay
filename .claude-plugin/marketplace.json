@@ -8,6 +8,10 @@
     {
       "name": "nirnay",
       "source": "./",
+      "author": {
+        "name": "NandiVex Technologies",
+        "url": "https://nandivex.com"
+      },
       "description": "Nirnay: fast yes/no, choice and score decisions (powered by Google Gemini Decision 2)"
     }
   ]
