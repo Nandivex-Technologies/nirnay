@@ -94,6 +94,15 @@ Claude Code:
 /plugin install nirnay@nandivex
 ```
 
+Claude Code does not update this plugin by itself, and until the marketplace is refreshed it reports the old version as the latest. To update, run these in a terminal, then restart Claude Code (they need the Claude Code command line, `claude`):
+
+```
+claude plugin marketplace update nandivex
+claude plugin update nirnay@nandivex
+```
+
+To update automatically, run `/plugin` in Claude Code, open the Marketplaces tab, choose `nandivex` and turn auto-update on.
+
 ## Try it
 
 > Use Nirnay to tag each of these 50 reviews as bug, feature request or praise.

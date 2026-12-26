@@ -49,6 +49,15 @@ The standard config, which most MCP clients accept:
 
 This also installs the `/nirnay:decide` skill.
 
+Claude Code does not update this plugin by itself, and until the marketplace is refreshed it reports the old version as the latest. To update, run these in a terminal, then restart Claude Code (they need the Claude Code command line, `claude`):
+
+```
+claude plugin marketplace update nandivex
+claude plugin update nirnay@nandivex
+```
+
+To update automatically, run `/plugin` in Claude Code, open the Marketplaces tab, choose `nandivex` and turn auto-update on.
+
 ### Claude Desktop (checked)
 
 Add the standard config to `claude_desktop_config.json`, then quit Claude Desktop completely and reopen it.
