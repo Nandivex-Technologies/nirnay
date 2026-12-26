@@ -1,6 +1,6 @@
 {
   "name": "nirnay",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "NandiVex Nirnay: yes/no, choice and score decisions (powered by Google Gemini Decision 2)",
   "mcpServers": {
     "nirnay": {

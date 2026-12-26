@@ -1,7 +1,7 @@
 {
   "name": "nirnay",
   "displayName": "NandiVex Nirnay",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Gemini Decisions API for agents: fast yes/no, choice and score decisions on text, screenshots, audio, video and PDFs. By NandiVex.",
   "author": {
     "name": "NandiVex Technologies",

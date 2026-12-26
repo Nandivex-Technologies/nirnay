@@ -1,5 +1,5 @@
 // Client for Google's Gemini Decisions API: input checks, rate limiting and retries.
-// No dependencies; needs Node 18 or later.
+// No dependencies; needs Node 20.3 or later.
 
 import { readFile, stat } from "node:fs/promises";
 import { extname, isAbsolute } from "node:path";
@@ -10,6 +10,7 @@ export const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/decisi
 export const DEFAULTS = { model: "gemini-decision-2", rpm: 200, tpm: 50_000, rpd: 10_000 };
 
 export const MAX_BATCH_ITEMS = 200;
+const NOUL_CRITERIA = ["true_description", "false_description"];
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 const BATCH_CONCURRENCY = 8;
 const MAX_ATTEMPTS = 4;
@@ -77,8 +78,9 @@ export function validateQuestions(questions) {
 
     const { type, criteria } = question;
     if (type === "noul") {
-      if (criteria !== undefined && !isPlainObject(criteria)) {
-        fail("`criteria` for noul is {true_description, false_description}.");
+      const described = ([name, text]) => NOUL_CRITERIA.includes(name) && typeof text === "string";
+      if (criteria !== undefined && !(isPlainObject(criteria) && Object.entries(criteria).every(described))) {
+        fail("`criteria` for noul is {true_description, false_description}, both strings.");
       }
     } else if (type === "choice") {
       if (!isPlainObject(criteria)) fail("choice needs `criteria` as an object of option -> description.");
