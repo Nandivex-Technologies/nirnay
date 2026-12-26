@@ -33,6 +33,17 @@ test("bad questions are rejected before any request", () => {
   assert.throws(() => validateQuestions({ q: { type: "bool", instructions: "x" } }), /`type` must be/);
 });
 
+test("noul criteria take only true_description and false_description", () => {
+  const noul = (criteria) => ({ q: { type: "noul", instructions: "x", criteria } });
+  assert.doesNotThrow(() => validateQuestions(noul({})));
+  assert.doesNotThrow(() => validateQuestions(noul({ true_description: "a" })));
+  assert.doesNotThrow(() => validateQuestions(noul({ true_description: "a", false_description: "b" })));
+  assert.throws(() => validateQuestions(noul({ yes: "a", no: "b" })), /true_description/);
+  assert.throws(() => validateQuestions(noul({ trueDescription: "a" })), /true_description/);
+  assert.throws(() => validateQuestions(noul({ true_description: 1 })), /both strings/);
+  assert.throws(() => validateQuestions(noul(["a", "b"])), /true_description/);
+});
+
 test("files become content blocks; unknown types are refused", async () => {
   const folder = await mkdtemp(join(tmpdir(), "gd-"));
   try {
