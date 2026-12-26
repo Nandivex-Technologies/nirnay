@@ -71,7 +71,7 @@ Add the standard config to `claude_desktop_config.json`, then quit Claude Deskto
 codex mcp add nirnay -- npx -y nirnay
 ```
 
-Or in `~/.codex/config.toml`:
+This command alone is not enough: Codex does not give a server your environment variables unless you name them, so every question would fail with a missing key. Open `~/.codex/config.toml` (on Windows, `.codex\config.toml` in your user folder) and add the `env_vars` line below, or write the whole entry there yourself:
 
 ```toml
 [mcp_servers.nirnay]
